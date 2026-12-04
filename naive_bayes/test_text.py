@@ -37,6 +37,10 @@ class TestBuildVocabulary(unittest.TestCase):
     def test_empty(self):
         self.assertEqual(build_vocabulary([]), [])
 
+    def test_max_words(self):
+        docs = [["dog", "cat", "dog"], ["dog", "cat", "bird"]]
+        self.assertEqual(build_vocabulary(docs, max_words=2), ["cat", "dog"])
+
 
 class TestVectors(unittest.TestCase):
 
